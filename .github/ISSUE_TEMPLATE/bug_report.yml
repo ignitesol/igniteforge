@@ -1,0 +1,90 @@
+# This form asks for the minimum details needed to reproduce and investigate a bug.
+name: Bug report
+description: Report a reproducible problem with IgniteForge
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve IgniteForge. Do not include credentials, private repository details, customer data, or undisclosed vulnerabilities. Report suspected vulnerabilities through [GitHub Private Vulnerability Reporting](https://github.com/ignitesol/igniteforge/security/advisories/new).
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      description: Choose the part of IgniteForge where the problem occurs.
+      options:
+        - Setup or installation
+        - Command-line tooling
+        - AI SDLC templates or skills
+        - Documentation
+        - VS Code extension
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: Provide the IgniteForge version or Git commit you tested.
+      placeholder: "For example: 2026.09.11.120000 or a full commit SHA"
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem
+      description: Clearly describe what went wrong.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Provide the smallest reliable sequence that demonstrates the problem.
+      placeholder: |
+        1. Run ...
+        2. Select ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: Explain what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include relevant operating-system, Python, Node.js, editor, shell, and tool versions.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Add helpful output after removing all sensitive information.
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed credentials, private data, and other sensitive information.
+          required: true
+        - label: I agree to follow the project's Code of Conduct.
+          required: true

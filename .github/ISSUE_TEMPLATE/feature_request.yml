@@ -1,0 +1,66 @@
+# This form captures the user need behind a proposed change before discussing solutions.
+name: Feature request
+description: Suggest an improvement or new capability for IgniteForge
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement. Explain the problem and intended outcome so maintainers can evaluate alternatives.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Related component
+      options:
+        - Setup or installation
+        - Command-line tooling
+        - AI SDLC templates or skills
+        - Documentation
+        - VS Code extension
+        - Project or contributor experience
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: Describe the user need, limitation, or opportunity this request addresses.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed outcome
+      description: Describe the behavior or result you would like to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: List workarounds or other approaches you considered, if any.
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Add sanitized examples, links, or screenshots that help explain the request.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: I removed credentials, private data, and other sensitive information.
+          required: true
+        - label: I agree to follow the project's Code of Conduct.
+          required: true

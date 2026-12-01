@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC Figma Prompt Author"
+  short_description: "Draft prompts for first-pass Figma screens"
+  default_prompt: "After confirming this skill should be used, create a Figma prompt pack from the linked feature spec under docs/ai-sdlc/02-ux-designs."

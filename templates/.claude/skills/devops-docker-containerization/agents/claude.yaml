@@ -1,0 +1,4 @@
+interface:
+  display_name: "Docker Containerization"
+  short_description: "Optimized Dockerfiles and container best practices"
+  default_prompt: "Help containerize this application with an optimized, production-ready Dockerfile following multi-stage build and security best practices."

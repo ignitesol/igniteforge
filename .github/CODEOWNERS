@@ -1,0 +1,8 @@
+# This default sends review requests for every file to the current maintainers.
+# Replace or extend it with component-specific organization teams after wider review.
+* @aditya-bhawsingka @anandignite @arpitgandhi9 @deveshbhatnagar
+
+# These files control whether merging a pull request publishes a release.
+/VERSION @aditya-bhawsingka @anandignite @arpitgandhi9 @deveshbhatnagar
+/scripts/prepare_release.py @aditya-bhawsingka @anandignite @arpitgandhi9 @deveshbhatnagar
+/.github/workflows/publish-release.yml @aditya-bhawsingka @anandignite @arpitgandhi9 @deveshbhatnagar

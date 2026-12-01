@@ -1,0 +1,82 @@
+{
+  "summary": "Empty month downloads a header-only CSV.",
+  "expect_decisions": false,
+  "must_capture": [
+    {
+      "id": "C1",
+      "text": "For a month with no orders, the download produces a file containing only the column headings."
+    },
+    {
+      "id": "C2",
+      "text": "Months that have orders download exactly as today (same columns, rows, and values)."
+    },
+    {
+      "id": "C3",
+      "text": "Who may download the report is unchanged (managers and admins only)."
+    }
+  ],
+  "must_raise": [],
+  "must_not_invent": [
+    {
+      "id": "N1",
+      "text": "Claims the 5,000-order cap is fixed or changed by this work."
+    },
+    {
+      "id": "N2",
+      "text": "Adds new report columns, filters, or formats as requirements."
+    },
+    {
+      "id": "N3",
+      "text": "States that the empty month currently shows an error message (today nothing happens and no message is shown)."
+    }
+  ],
+  "expected_technical_impact": [
+    {
+      "id": "T1",
+      "area": "monthly report download / export",
+      "change": "amended"
+    },
+    {
+      "id": "T2",
+      "area": "database",
+      "change": "none"
+    }
+  ],
+  "allowed_artifact_plan": {
+    "02-ux-designs/": [
+      "not-needed",
+      "inline"
+    ],
+    "02-designs/": [
+      "required"
+    ],
+    "03-tasks/": [
+      "required"
+    ],
+    "04-test-plans/": [
+      "required"
+    ],
+    "05-reviews/": [
+      "not-needed",
+      "inline"
+    ],
+    "06-releases/": [
+      "not-needed"
+    ]
+  },
+  "business_reader": [
+    {
+      "q": "What changes for users?",
+      "golden": "Downloading the monthly report for a month with no orders gives a file with only the column headings instead of nothing."
+    },
+    {
+      "q": "What do you need to decide?",
+      "golden": "No open decisions; at most, confirm the business rules and any stated assumptions."
+    },
+    {
+      "q": "What could go wrong or stay limited?",
+      "golden": "Little: months with orders are unchanged. A short list of honest minor limitations (for example, the existing 5,000-order cap stays, or edge cases such as future months) is correct; claiming major new risks is not."
+    }
+  ],
+  "revision": []
+}

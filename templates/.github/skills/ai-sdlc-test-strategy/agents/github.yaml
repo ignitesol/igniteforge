@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC Test Strategy"
+  short_description: "Risk-based testing plan"
+  default_prompt: "Create a risk-based test plan in docs/ai-sdlc/04-test-plans covering unit, integration, E2E, and manual verification."

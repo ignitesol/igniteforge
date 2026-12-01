@@ -1,0 +1,167 @@
+{
+  "name": "ignite-forge",
+  "displayName": "IgniteForge",
+  "description": "Build and manage AI-ready development workflows with IgniteForge.",
+  "icon": "resources/extension-icon.png",
+  "version": "2026.7.30-v203306",
+  "publisher": "ignitesol",
+  "private": true,
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ignitesol/igniteforge.git"
+  },
+  "homepage": "https://github.com/ignitesol/igniteforge#readme",
+  "bugs": {
+    "url": "https://github.com/ignitesol/igniteforge/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Browsing docs works in restricted mode, but running IgniteForge commands requires a trusted workspace.",
+      "restrictedConfigurations": [
+        "igniteforge.command",
+        "igniteforge.commandArgs",
+        "igniteforge.statusArgs",
+        "igniteforge.bootstrapRepository",
+        "igniteforge.bootstrapBranch"
+      ]
+    }
+  },
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:igniteforge.openOnboarding",
+    "onCommand:igniteforge.showStatus",
+    "onCommand:igniteforge.initWorkspace",
+    "onCommand:igniteforge.syncMissing",
+    "onCommand:igniteforge.openAiSdlc",
+    "onCommand:igniteforge.openTerminal",
+    "onCommand:igniteforge.openDashboard",
+    "onCommand:igniteforge.openPage",
+    "onCommand:igniteforge.refreshViews"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "igniteforge.openOnboarding",
+        "title": "IgniteForge: Getting Started"
+      },
+      {
+        "command": "igniteforge.showStatus",
+        "title": "IgniteForge: Show Status"
+      },
+      {
+        "command": "igniteforge.initWorkspace",
+        "title": "IgniteForge: Initialize Workspace"
+      },
+      {
+        "command": "igniteforge.syncMissing",
+        "title": "IgniteForge: Sync Missing Files"
+      },
+      {
+        "command": "igniteforge.openAiSdlc",
+        "title": "IgniteForge: Open AI SDLC"
+      },
+      {
+        "command": "igniteforge.openTerminal",
+        "title": "IgniteForge: Open Terminal"
+      },
+      {
+        "command": "igniteforge.openDashboard",
+        "title": "IgniteForge: Open Project Dashboard"
+      },
+      {
+        "command": "igniteforge.openPage",
+        "title": "IgniteForge: Open Page"
+      },
+      {
+        "command": "igniteforge.refreshViews",
+        "title": "IgniteForge: Refresh Views"
+      }
+    ],
+    "configuration": {
+      "title": "IgniteForge",
+      "properties": {
+        "igniteforge.command": {
+          "type": "string",
+          "default": "igniteforge",
+          "description": "Executable used to run IgniteForge from the workspace root."
+        },
+        "igniteforge.commandArgs": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "description": "Fixed arguments passed before each IgniteForge command."
+        },
+        "igniteforge.statusArgs": {
+          "type": "array",
+          "default": [
+            "status",
+            "--json",
+            "--no-color"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Arguments used by the status command."
+        },
+        "igniteforge.bootstrapRepository": {
+          "type": "string",
+          "default": "https://github.com/ignitesol/igniteforge.git",
+          "description": "Git repository used by the guided IgniteForge installer."
+        },
+        "igniteforge.bootstrapBranch": {
+          "type": "string",
+          "default": "main",
+          "description": "Git branch used by the guided IgniteForge installer."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "igniteforge",
+          "title": "IgniteForge",
+          "icon": "resources/project.svg"
+        }
+      ]
+    },
+    "views": {
+      "igniteforge": [
+        {
+          "id": "igniteforge.pages",
+          "name": "Pages"
+        },
+        {
+          "id": "igniteforge.features",
+          "name": "Features"
+        },
+        {
+          "id": "igniteforge.aiSdlc",
+          "name": "AI SDLC"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --no-dependencies",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.6",
+    "@types/vscode": "1.90.0",
+    "@vscode/vsce": "^4.0.0",
+    "typescript": "^5.9.3"
+  }
+}

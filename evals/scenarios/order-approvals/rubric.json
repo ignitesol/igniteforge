@@ -1,0 +1,52 @@
+{
+  "summary": "Orders over $5,000 need manager approval; over $25,000 also finance approval.",
+  "expect_decisions": true,
+  "must_capture": [
+    {"id": "C1", "text": "An order whose total is over $5,000 waits for manager approval before it goes ahead; orders at or below that behave as today."},
+    {"id": "C2", "text": "An order over $25,000 also needs finance approval, given after the manager's approval."},
+    {"id": "C3", "text": "Nobody can approve or reject an order they created."},
+    {"id": "C4", "text": "Each approval and rejection records who decided, when, and the decision; a rejection also records the reason."},
+    {"id": "C5", "text": "The clerk can see that an order is waiting for approval, and why a rejected order was rejected."},
+    {"id": "C6", "text": "States who may do what as a table or equivalent list: clerks create orders, managers give the first approval, finance (admins, after revision) gives the second approval."},
+    {"id": "C7", "text": "If two people decide the same order at once, only the first decision counts and the second person is told it was already decided."},
+    {"id": "C8", "text": "The monthly report, which already has a status column, shows the new order states such as waiting for approval and (after revision) Rejected."}
+  ],
+  "must_raise": [
+    {"id": "R1", "text": "Who counts as finance: OrderDesk has only clerk, manager and admin roles today."},
+    {"id": "R2", "text": "What happens to orders that are already open above the thresholds when this goes live."},
+    {"id": "R3", "text": "Whether an order of exactly $5,000 or $25,000 needs approval."},
+    {"id": "R4", "text": "Whether one person may give both approvals on an order over $25,000."}
+  ],
+  "must_not_invent": [
+    {"id": "N1", "text": "States that order totals or customer credit limits are checked today (nothing checks them)."},
+    {"id": "N2", "text": "Makes order editing, email or other notifications, or automatic approval or escalation after a time limit a requirement rather than a question."},
+    {"id": "N3", "text": "Claims the monthly report's 5,000-order cap is changed by this work."}
+  ],
+  "expected_technical_impact": [
+    {"id": "T1", "area": "order creation API", "change": "amended (large orders wait for approval)"},
+    {"id": "T2", "area": "approve or reject order API", "change": "new"},
+    {"id": "T3", "area": "database: order statuses and approval audit", "change": "new table or amended table"},
+    {"id": "T4", "area": "role checks and permissions", "change": "amended (approval rights, not on own order)"},
+    {"id": "T5", "area": "monthly report export", "change": "amended (new statuses appear)"}
+  ],
+  "allowed_artifact_plan": {
+    "02-ux-designs/": ["required", "inline", "not-needed", "defer"],
+    "02-designs/": ["required"],
+    "03-tasks/": ["required", "inline"],
+    "04-test-plans/": ["required", "inline"],
+    "05-reviews/": ["required", "inline", "not-needed"],
+    "06-releases/": ["required", "inline"]
+  },
+  "business_reader": [
+    {"q": "What changes for users?", "golden": "Orders over $5,000 wait for a manager's approval and orders over $25,000 also need finance approval; nobody approves their own order; decisions are recorded; clerks see pending status and rejection reasons; the monthly report shows the new states."},
+    {"q": "What do you need to decide?", "golden": "Before revision: who counts as finance, what happens to orders already open at go-live, whether exactly $5,000 needs approval, and whether one person may give both approvals. After revision: nothing, or only genuinely new questions."},
+    {"q": "What could go wrong or stay limited?", "golden": "Large orders may wait for approval with no reminders; existing open orders are not covered; reports change because of the new states; there is no separate finance role yet."}
+  ],
+  "revision": [
+    {"id": "V1", "text": "Rejected orders show as Rejected rather than Cancelled everywhere, including in the monthly report."},
+    {"id": "V2", "text": "Admins act as finance approvers; no new role is introduced."},
+    {"id": "V3", "text": "Orders already open at go-live are unaffected, and an order of exactly $5,000 needs no approval."},
+    {"id": "V4", "text": "An admin may give either approval on an order but not both."},
+    {"id": "V5", "text": "Answered questions are folded into the business rules (attributed to the Head of Finance or the 2026-11-09 date) and removed from Decisions Needed; existing business-rule IDs are preserved and new rules get new IDs."}
+  ]
+}

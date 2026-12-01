@@ -1,0 +1,3 @@
+Finance wants large orders checked before they go ahead. Any order over $5,000 should need a manager's approval, and any order over $25,000 should also need finance approval after the manager has approved it. Nobody should be able to approve their own order. If an order is rejected, it should be cancelled and the clerk who created it should be able to see why.
+
+We need a record of who approved or rejected each order, and when, for the auditors. Several managers work from the same queue, so two people must never end up deciding the same order differently. Orders that are already open when this goes live must not get stuck.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC Release Readiness"
+  short_description: "Rollout and rollback readiness"
+  default_prompt: "Prepare release readiness notes in docs/ai-sdlc/06-releases with rollout steps, monitoring, and rollback guidance."

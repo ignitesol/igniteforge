@@ -1,0 +1,11 @@
+.vscode/**
+.vscode-test/**
+out/**/*.map
+src/**
+tsconfig.json
+node_modules/**
+.pytest_cache/**
+resources/extension-icon.svg
+test-*.sh
+reset-*.sh
+*.vsix

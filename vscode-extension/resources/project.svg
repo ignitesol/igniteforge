@@ -1,0 +1,19 @@
+<svg width="24" height="24" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="IgniteForge Activity Bar icon">
+<!-- The Activity Bar uses one color so this mark stays readable in VS Code themes. -->
+<g clip-path="url(#clip0_74_573)">
+<rect width="144.108" height="72.3743" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 199.866 30.3833)" fill="#C5C5C5"/>
+<rect width="144.108" height="72.3743" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 374.079 200.113)" fill="#C5C5C5"/>
+<rect width="144.108" height="72.3743" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 371.519 316.68)" fill="#C5C5C5"/>
+<rect width="144.108" height="72.3743" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 79.4561 33.5862)" fill="#C5C5C5"/>
+<rect width="75.7596" height="72.3743" transform="matrix(-0.707107 -0.707107 -0.707107 0.707107 200.853 151.783)" fill="#C5C5C5"/>
+<rect width="231.225" height="72.3743" transform="translate(371.629 -22.9005) rotate(135)" fill="#C5C5C5"/>
+<rect width="231.225" height="72.3743" transform="translate(141.054 89.1824) rotate(135)" fill="#C5C5C5"/>
+<rect width="231.225" height="72.3743" transform="translate(259.545 209.595) rotate(135)" fill="#C5C5C5"/>
+<rect width="231.225" height="74.8459" transform="translate(141.849 210.391) rotate(135)" fill="#C5C5C5"/>
+</g>
+<defs>
+<clipPath id="clip0_74_573">
+<rect width="279.661" height="279.661" fill="#C5C5C5" transform="translate(10.1699 10.1698)"/>
+</clipPath>
+</defs>
+</svg>

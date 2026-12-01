@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC System Files Initializer"
+  short_description: "Populate .ai-dev constraints from real repo and policy context"
+  default_prompt: "Inspect this repository and initialize .ai-dev/ARCHITECTURE.md, LEGAL.md, and SECURITY.md with organization-specific constraints; ask focused clarifying questions for policy gaps."

@@ -1,0 +1,101 @@
+name: Publish release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - VERSION
+
+# This workflow only writes the tag and GitHub Release approved by the release PR.
+permissions:
+  contents: write
+
+concurrency:
+  # Release jobs must finish in order so two versions cannot publish over each other.
+  group: publish-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Validate and publish release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out the merged release commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Confirm this push changed the release version
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          # A newly created branch has no previous commit to compare safely.
+          if [ "${BEFORE_SHA}" = "0000000000000000000000000000000000000000" ]; then
+            echo "No previous main commit is available; refusing to publish." >&2
+            exit 1
+          fi
+          if git diff --quiet "${BEFORE_SHA}" "${GITHUB_SHA}" -- VERSION; then
+            echo "VERSION did not change in this push; refusing to publish." >&2
+            exit 1
+          fi
+
+      - name: Validate release metadata
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          previous_version="$(git show "${BEFORE_SHA}:VERSION" | tr -d '\r\n')"
+          python scripts/prepare_release.py validate --previous-version "${previous_version}"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+
+      - name: Run the complete Python test suite
+        run: python -m unittest discover -s tests
+
+      - name: Create the immutable release tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(tr -d '\r\n' < VERSION)"
+          remote_target="$(git ls-remote origin "refs/tags/${version}^{}" | cut -f1)"
+          if [ -z "${remote_target}" ]; then
+            remote_target="$(git ls-remote origin "refs/tags/${version}" | cut -f1)"
+          fi
+
+          if [ -n "${remote_target}" ]; then
+            if [ "${remote_target}" != "${GITHUB_SHA}" ]; then
+              echo "Tag ${version} already points to another commit." >&2
+              exit 1
+            fi
+            echo "Tag ${version} already points to this release commit."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag --annotate "${version}" "${GITHUB_SHA}" --message "IgniteForge ${version}"
+            git push origin "refs/tags/${version}"
+          fi
+
+      - name: Create the GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(tr -d '\r\n' < VERSION)"
+          if gh release view "${version}" >/dev/null 2>&1; then
+            echo "GitHub Release ${version} already exists."
+            exit 0
+          fi
+          gh release create "${version}" \
+            --verify-tag \
+            --title "IgniteForge ${version}" \
+            --generate-notes

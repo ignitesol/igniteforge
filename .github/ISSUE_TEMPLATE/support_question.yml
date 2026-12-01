@@ -1,0 +1,61 @@
+# This form keeps support questions focused enough for maintainers to answer efficiently.
+name: Support question
+description: Ask for help using or understanding IgniteForge
+title: "[Question]: "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read the relevant documentation and search existing issues first. Support is provided on a best-effort basis as described in [SUPPORT.md](https://github.com/ignitesol/igniteforge/blob/main/SUPPORT.md).
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Related component
+      options:
+        - Setup or installation
+        - Command-line tooling
+        - AI SDLC templates or skills
+        - Documentation
+        - VS Code extension
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+      description: Explain what you are trying to accomplish and where you are stuck.
+    validations:
+      required: true
+
+  - type: textarea
+    id: attempted
+    attributes:
+      label: What have you tried?
+      description: List the documentation, commands, or approaches you already tried and their sanitized results.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include relevant operating-system, Python, Node.js, editor, shell, and tool versions.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Submission checks
+      options:
+        - label: I checked the documentation and searched existing issues.
+          required: true
+        - label: I removed credentials, private data, and other sensitive information.
+          required: true
+        - label: This is not a vulnerability or sensitive conduct report.
+          required: true
+        - label: I agree to follow the project's Code of Conduct.
+          required: true

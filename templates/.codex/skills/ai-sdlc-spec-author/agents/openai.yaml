@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC Spec Author"
+  short_description: "Draft feature specs and acceptance criteria"
+  default_prompt: "Create or refine a feature specification in docs/ai-sdlc/01-specs with clear scope, assumptions, and testable acceptance criteria."

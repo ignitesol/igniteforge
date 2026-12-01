@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC Implementation Planner"
+  short_description: "Task breakdown and sequencing"
+  default_prompt: "Break the approved feature spec/design into an executable implementation plan in docs/ai-sdlc/03-tasks with sequencing and validation steps."

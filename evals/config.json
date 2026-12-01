@@ -1,0 +1,7 @@
+{
+  "agents": {
+    "claude": {"model": "claude-sonnet-5-5"},
+    "codex": {"model": null}
+  },
+  "judge": {"model": "claude-sonnet-5-5"}
+}

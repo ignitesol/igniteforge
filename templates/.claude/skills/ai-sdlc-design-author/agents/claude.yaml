@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC Design Author"
+  short_description: "Author technical design notes and tradeoffs"
+  default_prompt: "Author or revise a technical design in docs/ai-sdlc/02-designs, including tradeoffs, risks, and alternatives"

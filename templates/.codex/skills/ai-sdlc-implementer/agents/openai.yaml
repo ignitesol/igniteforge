@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC Implementer"
+  short_description: "Execute tasks against approved artifacts"
+  default_prompt: "Implement a specific task or all ready tasks from a task document, technical design, or spec by consulting the linked spec, design, and test plan, checking task-ledger dependencies when present, writing and running tests, updating README/docs if needed, and recording status and evidence in the task ledger or Execution Status."

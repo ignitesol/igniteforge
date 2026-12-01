@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC PR Review"
+  short_description: "Structured PR review with findings"
+  default_prompt: "Review changes against SDLC artifacts and record prioritized PR review findings in docs/ai-sdlc/05-reviews."

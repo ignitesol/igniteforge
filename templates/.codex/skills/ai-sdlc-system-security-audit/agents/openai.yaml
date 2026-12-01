@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC System Security Audit"
+  short_description: "Cross-repo security audit orchestration"
+  default_prompt: "Audit the selected AI SDLC system participants for security risks and consolidate the findings into one prioritized report."

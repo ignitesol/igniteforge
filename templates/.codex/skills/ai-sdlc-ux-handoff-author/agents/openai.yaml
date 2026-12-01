@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC UX Handoff Author"
+  short_description: "Author UX/Figma handoff notes"
+  default_prompt: "After confirming this skill should be used, author or revise a UX/Figma handoff artifact in docs/ai-sdlc/02-ux-designs for major UI-facing work."

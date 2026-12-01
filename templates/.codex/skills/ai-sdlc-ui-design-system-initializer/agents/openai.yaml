@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI SDLC UI Design System Initializer"
+  short_description: "Create or refresh a repository DESIGN.md"
+  default_prompt: "Use $ai-sdlc-ui-design-system-initializer to inspect this UI repository and create or update its workspace-root DESIGN.md."

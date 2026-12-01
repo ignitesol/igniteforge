@@ -1,0 +1,8 @@
+# GitHub Copilot agent context for org-level operational constraints.
+additionalContext:
+  - path: .ai-dev/ARCHITECTURE.md
+    description: "Architectural conventions and implementation patterns"
+  - path: .ai-dev/LEGAL.md
+    description: "Data handling, privacy, and compliance requirements"
+  - path: .ai-dev/SECURITY.md
+    description: "Security standards, tenancy isolation, and secrets handling"
