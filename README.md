@@ -5,7 +5,7 @@
 [![Python CI](https://github.com/ignitesol/igniteforge/actions/workflows/python-ci.yml/badge.svg)](https://github.com/ignitesol/igniteforge/actions/workflows/python-ci.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-**An AI-augmented software development lifecycle for the repositories you already have.**
+**An AI-augmented software development lifecycle for new projects and existing repositories.**
 
 [Why IgniteForge](#why-igniteforge) · [Quick start](#quick-start) ·
 [How it works](#how-it-works) · [Available skills](#available-skills) ·
@@ -80,8 +80,10 @@ can still use the `ignite-dev-kit` alias.
 > installed skill directories and machine-local context. See
 > [Safe to rerun](#safe-to-rerun).
 
+If you're starting a new project, create its directory before running `init`.
+
 ```bash
-# Replace this path with the existing project you want to prepare.
+# Replace this path with your project directory.
 igniteforge init --target /path/to/my-project
 # After sync completes, check managed files and the saved skill selection.
 igniteforge status --target /path/to/my-project
@@ -89,8 +91,8 @@ igniteforge status --target /path/to/my-project
 
 In the interactive init menu, choose **Sync everything**, then **Exit tool**.
 New projects start with all skills selected. Later runs reuse saved selections.
-See [selective skill install](docs/cli-reference.md#selective-skill-install)
-for subsets and non-interactive setup.
+If you [install a subset of skills](docs/cli-reference.md#selective-skill-install),
+include `ai-sdlc-system-files-initializer` and `ai-sdlc-spec-author` for step 3.
 
 ### 3. Write the project rules and start your first feature
 
@@ -345,5 +347,7 @@ Ignite Solutions India Pvt. Ltd.
 
 Bundled and adapted third-party material remains under its original license. See
 [Third-Party Notices](THIRD_PARTY_NOTICES.md) for sources, licenses, and local
-modifications. The Apache License 2.0 does not grant rights to the IgniteForge or
-IgniteSol names or logos; see [Trademarks](TRADEMARKS.md).
+modifications. The Apache License 2.0 grants only the limited trademark
+permissions described in Section 6. See [Trademarks](TRADEMARKS.md) for use of
+the IgniteForge, IgniteSol, Ignite Solutions, and Ignite Solutions India Pvt. Ltd.
+names and logos.
